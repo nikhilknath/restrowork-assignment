@@ -34,7 +34,6 @@ export function ContactFormBlock({
     }
 
     try {
-      console.log('##URL HIT===>', `${process.env.NEXT_PUBLIC_PAYLOAD_URL}/api/contact-submissions`)
       const res = await fetch(`${process.env.NEXT_PUBLIC_PAYLOAD_URL}/api/contact-submissions`, {
         method: 'POST',
         headers: {

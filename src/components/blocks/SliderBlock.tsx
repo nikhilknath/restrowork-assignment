@@ -19,7 +19,6 @@ type Props = {
 
 export function SliderBlock({ slides, autoPlay = true, interval = 3000 }: Props) {
   const [current, setCurrent] = useState(0)
-  console.log('slides===>', slides)
 
   useEffect(() => {
     if (!autoPlay) return

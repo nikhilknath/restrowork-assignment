@@ -17,8 +17,6 @@ type FeaturesProps = {
 }
 
 export function FeaturesBlock({ heading, items }: FeaturesProps) {
-  console.log('### items====>', items)
-
   return (
     <section>
       <div className="flex flex-wrap gap-10 p-10 justify-center">

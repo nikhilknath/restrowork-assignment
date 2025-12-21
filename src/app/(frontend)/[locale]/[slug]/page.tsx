@@ -67,7 +67,7 @@ export async function generateMetadata({
 }
 
 /* ---------------------------------------------
-   Page
+   Page Component
 ---------------------------------------------- */
 export default async function Page({ params }: { params: { locale: string; slug: string } }) {
   const { locale, slug } = await params

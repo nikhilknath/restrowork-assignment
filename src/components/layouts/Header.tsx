@@ -7,8 +7,6 @@ type HeaderProps = {
 }
 
 export default function Header({ data, locale }: HeaderProps) {
-  console.log('locale===>', locale)
-
   return (
     <header>
       <nav className="flex justify-between items-baseline px-10">
