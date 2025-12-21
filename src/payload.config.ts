@@ -28,7 +28,7 @@ export default buildConfig({
     defaultLocale: 'en',
     fallback: true,
   },
-  collections: [Users, Media, Posts, Pages, ContactSubmissions],
+  collections: [Users, Media, Pages, ContactSubmissions],
   globals: [Header, Footer],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

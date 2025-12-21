@@ -1,4 +1,6 @@
-export default function Footer({ data }: any) {
+import Link from 'next/link'
+
+export default function Footer({ data, locale }: any) {
   return (
     <footer className="bg-white">
       <div className="max-w-6xl mx-auto p-4 text-sm">
@@ -6,7 +8,7 @@ export default function Footer({ data }: any) {
         <ul className="flex gap-4 mt-2">
           {data.links?.map((link: any, i: number) => (
             <li key={i}>
-              <a href={link.url}>{link.label}</a>
+              <Link href={`/${locale}${link.url}`}>{link.label}</Link>
             </li>
           ))}
         </ul>

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import clsx from 'clsx'
+import { useMemo } from 'react'
 
 type ButtonType = 'primary' | 'secondary' | 'link'
 type ButtonSize = 'sm' | 'md' | 'lg'
@@ -11,6 +12,7 @@ type ButtonProps = {
   buttonLink?: string
   buttonType?: ButtonType
   buttonSize?: ButtonSize
+  locale?: string
 }
 
 export function CTABlock({
@@ -18,7 +20,11 @@ export function CTABlock({
   buttonLink,
   buttonType = 'primary',
   buttonSize = 'md',
+  locale,
 }: ButtonProps) {
+  const memoisedLocale = useMemo(() => {
+    if (locale) return locale
+  }, [locale])
   const baseClasses =
     'inline-flex items-center justify-center font-semibold rounded-lg transition-colors duration-200'
 
@@ -38,11 +44,15 @@ export function CTABlock({
 
   const content = <span>{buttonText}</span>
 
+  console.log('### locale in button==>', locale)
+
+  console.log('## BUTTON URL----->', `/${locale}${buttonLink}`)
+
   return (
     <>
       <div className="pt-4 flex justify-center">
         {buttonLink ? (
-          <Link href={buttonLink} className={className}>
+          <Link href={`/${locale}/${buttonLink}`} className={className}>
             {content}
           </Link>
         ) : (

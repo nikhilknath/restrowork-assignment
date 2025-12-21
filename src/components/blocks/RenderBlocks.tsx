@@ -13,15 +13,14 @@ const BLOCKS: any = {
   contactForm: ContactFormBlock,
 }
 
-export function RenderBlocks({ blocks }: { blocks: any[] }) {
+export function RenderBlocks({ blocks, locale }: { blocks: any[]; locale: any }) {
   return (
     <>
       {blocks.map((block, i) => {
         const Component = BLOCKS[block.blockType]
-        console.log('### block==>', block)
 
         if (!Component) return null
-        return <Component key={i} {...block} />
+        return <Component locale={locale} key={i} {...block} />
       })}
     </>
   )
