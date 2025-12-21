@@ -18,7 +18,7 @@ type TestimonialProps = {
 
 export function TestimonialBlock({ heading, testimonials }: TestimonialProps) {
   return (
-    <section className="py-20 bg-red-500">
+    <section className="py-20">
       <div className="container mx-auto px-4">
         {heading && <h2 className="text-3xl font-semibold text-center mb-12">{heading}</h2>}
 

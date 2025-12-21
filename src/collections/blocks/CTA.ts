@@ -18,7 +18,7 @@ export const CTABlock: Block = {
     {
       name: 'buttonLink',
       type: 'text',
-      required: true,
+      required: false,
     },
     {
       name: 'buttonSize',
@@ -52,7 +52,7 @@ export const CTABlock: Block = {
         },
         {
           label: 'Secondary',
-          value: 'md',
+          value: 'secondary',
         },
         {
           label: 'Link',

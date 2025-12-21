@@ -1,4 +1,3 @@
-// collections/ContactSubmissions.ts
 import { CollectionConfig } from 'payload'
 
 export const ContactSubmissions: CollectionConfig = {

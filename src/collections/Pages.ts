@@ -3,6 +3,7 @@ import { HeroBlock } from './blocks/Hero'
 import { FeaturesBlock } from './blocks/Features'
 import { CTABlock } from './blocks/CTA'
 import { TestimonialBlock } from './blocks/Testimonial'
+import { ContactFormBlock } from './blocks/ContactForm'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -43,7 +44,7 @@ export const Pages: CollectionConfig = {
     {
       name: 'layout',
       type: 'blocks',
-      blocks: [HeroBlock, FeaturesBlock, CTABlock, TestimonialBlock],
+      blocks: [HeroBlock, FeaturesBlock, CTABlock, TestimonialBlock, ContactFormBlock],
     },
   ],
 }

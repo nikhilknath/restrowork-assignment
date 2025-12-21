@@ -21,12 +21,17 @@ export const FeaturesBlock: Block = {
           required: true,
         },
         {
-          name: 'description',
-          type: 'textarea',
+          name: 'currentPrice',
+          type: 'number',
           localized: true,
         },
         {
-          name: 'icon',
+          name: 'oldPrice',
+          type: 'number',
+          localized: true,
+        },
+        {
+          name: 'productImage',
           type: 'upload',
           relationTo: 'media',
         },

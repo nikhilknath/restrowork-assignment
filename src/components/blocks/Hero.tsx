@@ -12,13 +12,13 @@ type HeroProps = {
 
 export function HeroBlock({ heading, subheading, image }: HeroProps) {
   return (
-    <section className="py-20 bg-gray-200">
+    <section className="py-20 bg-gray-300">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-center gap-10">
           {/* Text */}
           <div className="md:w-1/2">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              <span className="bg-green-400 p-2 inline-block">{heading}</span>
+              <span className="bg-green-400 p-2 inline-block italic">{heading}</span>
             </h1>
 
             {subheading && <p className="text-lg text-gray-600">{subheading}</p>}
