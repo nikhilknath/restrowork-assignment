@@ -44,10 +44,6 @@ export function CTABlock({
 
   const content = <span>{buttonText}</span>
 
-  console.log('### locale in button==>', locale)
-
-  console.log('## BUTTON URL----->', `/${locale}${buttonLink}`)
-
   return (
     <>
       <div className="pt-4 flex justify-center">

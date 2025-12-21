@@ -4,6 +4,7 @@ import { FeaturesBlock } from './Features'
 import { CTABlock } from './Button'
 import { TestimonialBlock } from './Testimonial'
 import { ContactFormBlock } from './ContactForm'
+import { SliderBlock } from './SliderBlock'
 
 const BLOCKS: any = {
   hero: HeroBlock,
@@ -11,6 +12,7 @@ const BLOCKS: any = {
   cta: CTABlock,
   testimonial: TestimonialBlock,
   contactForm: ContactFormBlock,
+  slider: SliderBlock,
 }
 
 export function RenderBlocks({ blocks, locale }: { blocks: any[]; locale: any }) {

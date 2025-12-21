@@ -27,9 +27,7 @@ export default async function LocaleLayout({
       <body>
         <div className="min-h-screen flex flex-col">
           <Header data={header} locale={locale} />
-
           <main className="grow bg-gray-200">{children}</main>
-
           <Footer data={footer} locale={locale} />
         </div>
       </body>

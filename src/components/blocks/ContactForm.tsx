@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { CTABlock } from './Button'
 
 type Props = {
   heading: string
@@ -88,15 +89,7 @@ export function ContactFormBlock({
               rows={8}
               className="w-full border rounded-md px-3 py-2"
             />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="bg-black text-white px-4 py-2 rounded-md disabled:opacity-50"
-            >
-              {loading ? 'Sending...' : submitButtonText}
-            </button>
-
+            <CTABlock buttonText={loading ? 'Sending...' : submitButtonText} buttonType="primary" />
             {error && <p className="text-red-600">{error}</p>}
           </form>
         )}

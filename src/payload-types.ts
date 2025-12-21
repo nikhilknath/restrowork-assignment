@@ -240,6 +240,21 @@ export interface Page {
             blockName?: string | null;
             blockType: 'contactForm';
           }
+        | {
+            slides: {
+              image: string | Media;
+              description?: string | null;
+              id?: string | null;
+            }[];
+            autoPlay?: boolean | null;
+            /**
+             * Slide interval in milliseconds
+             */
+            interval?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'slider';
+          }
       )[]
     | null;
   updatedAt: string;
@@ -454,6 +469,21 @@ export interface PagesSelect<T extends boolean = true> {
               description?: T;
               submitButtonText?: T;
               successMessage?: T;
+              id?: T;
+              blockName?: T;
+            };
+        slider?:
+          | T
+          | {
+              slides?:
+                | T
+                | {
+                    image?: T;
+                    description?: T;
+                    id?: T;
+                  };
+              autoPlay?: T;
+              interval?: T;
               id?: T;
               blockName?: T;
             };
