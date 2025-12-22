@@ -1,19 +1,25 @@
+// export const dynamicParams = true
+// export const revalidate = 60 // Revalidate cached pages every 60 seconds (ISR)
+
 import type { Metadata } from 'next'
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import { RenderBlocks } from '@/components/blocks/RenderBlocks'
 
-const locales = ['en', 'hi']
+const locales = ['en', 'hi'] as const
+
+type Params = {
+  locale: string
+  slug: string
+}
 
 /* ---------------------------------------------
-   Cached fetcher (SSG + ISR)
+   Cached fetcher (runtime + ISR)
 ---------------------------------------------- */
 const getPage = cache(async (slug: string, locale: string) => {
   const res = await fetch(
     `${process.env.PAYLOAD_URL}/api/pages?where[slug][equals]=${slug}&locale=${locale}`,
-    {
-      next: { revalidate: 60 },
-    },
+    { next: { revalidate: 60 } },
   )
 
   if (!res.ok) return null
@@ -23,37 +29,9 @@ const getPage = cache(async (slug: string, locale: string) => {
 })
 
 /* ---------------------------------------------
-   Static params (SSG per locale)
+   SEO metadata (localized) - runs at request time or on revalidation
 ---------------------------------------------- */
-export async function generateStaticParams() {
-  const res = await fetch(`${process.env.PAYLOAD_URL}/api/pages?limit=1000`, {
-    cache: 'force-cache',
-  })
-
-  const data = await res.json()
-
-  const params: { locale: string; slug: string }[] = []
-
-  for (const page of data.docs) {
-    for (const locale of locales) {
-      params.push({
-        locale,
-        slug: page.slug,
-      })
-    }
-  }
-
-  return params
-}
-
-/* ---------------------------------------------
-   SEO metadata (localized)
----------------------------------------------- */
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; slug: string }
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params
 
   const page = await getPage(slug, locale)
@@ -69,8 +47,8 @@ export async function generateMetadata({
 /* ---------------------------------------------
    Page Component
 ---------------------------------------------- */
-export default async function Page({ params }: { params: { locale: string; slug: string } }) {
-  const { locale, slug } = await params
+export default async function Page({ params }: { params: Promise<Params> }) {
+  const { locale, slug }: any = await params
 
   if (!locales.includes(locale)) {
     notFound()
