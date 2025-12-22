@@ -12,9 +12,7 @@ Server starts at http://localhost:3000/home or http://localhost:3000
 The project uses Payload CMS for content management.
 Admin URL: http://localhost:3000/admin
 
-- Email: test@test.com
-- Password: test123
-  Use these credentials to log in to the CMS dashboard.
+- Login to the cms.
 
 # Creating Pages in Payload CMS
 
